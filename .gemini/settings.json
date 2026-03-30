@@ -1,0 +1,25 @@
+{
+  "contextFileName": [
+    "GEMINI.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".github/copilot-instructions.md"
+  ],
+  "preferredEditor": "vscode",
+  "theme": "Default",
+  "general": {
+    "checkpointing": {
+      "enabled": true
+    }
+  },
+  "ui": {
+    "showMemoryUsage": false,
+    "hideBanner": false
+  },
+  "privacy": {
+    "usageStatisticsEnabled": true
+  },
+  "advanced": {
+    "autoConfigureMemory": true
+  }
+}
