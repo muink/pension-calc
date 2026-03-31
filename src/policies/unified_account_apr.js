@@ -20,5 +20,11 @@ const bookInterestRates = {
  * @returns {number} 当年记账利率
  */
 function arpOfYear(year) {
+	// 如果年份不存在，返回最新年份的利率（作为估算）
 	return bookInterestRates[year] ?? Object.entries(bookInterestRates).sort((a, b) => a[0] - b[0]).pop()[1];
 }
+
+module.exports = {
+	bookInterestRates,
+	arpOfYear
+};

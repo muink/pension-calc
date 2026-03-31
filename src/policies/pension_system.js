@@ -7,49 +7,46 @@
  */
 
 /* 缴费标准 */
-payoutStandard
+const payoutStandard = {
+	employee: {
+		label: "企业职工",
+		corpRate: 0.16,
+		personalRate: 0.08,
+		poolRate: 0.16,
+		individualRate: 0.08
+	},
+	selfEmployed: {
+		label: "灵活就业人员",
+		corpRate: 0,
+		personalRate: 0.20,
+		poolRate: 0.12,
+		individualRate: 0.08
+	}
+};
 
 /* 缴费基数档位 */
 class cardinalityGear {
 	static get MIN() { return 0.6; } // 缴费基数下限 60%
 	static get MAX() { return 3;   } // 缴费基数上限 300%
 	static get PRESET() {
-		return [0.6, 0.7, 0.8, 0.9, 1, 2, 3]; // 预设
+		return [0.6, 0.7, 0.8, 0.9, 1, 2, 3]; // 预设常用比例
 	}
 }
 
 /* 个人账户养老金计划发放月数表 */
 const disbursementMthsOfRetireAge = {
-	// 退休年龄 计发月数
-	40: 233,
-	41: 230,
-	42: 226,
-	43: 223,
-	44: 220,
-	45: 216,
-	46: 212,
-	47: 208,
-	48: 204,
-	49: 199,
-	50: 195,
-	51: 190,
-	52: 185,
-	53: 180,
-	54: 175,
-	55: 170,
-	56: 164,
-	57: 158,
-	58: 152,
-	59: 145,
-	60: 139,
-	61: 132,
-	62: 125,
-	63: 117,
-	64: 109,
-	65: 101,
-	66:  93,
-	67:  84,
-	68:  75,
-	69:  65,
-	70:  56
+	// 退休年龄: 计发月数
+	40: 233, 41: 230, 42: 226, 43: 223, 44: 220,
+	45: 216, 46: 212, 47: 208, 48: 204, 49: 199,
+	50: 195, 51: 190, 52: 185, 53: 180, 54: 175,
+	55: 170, 56: 164, 57: 158, 58: 152, 59: 145,
+	60: 139, 61: 132, 62: 125, 63: 117, 64: 109,
+	65: 101, 66:  93, 67:  84, 68:  75, 69:  65,
+	70:  56,
+};
+
+module.exports = {
+	payoutStandard,
+	cardinalityGear,
+	disbursementMthsOfRetireAge
 };
