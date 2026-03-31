@@ -21,12 +21,12 @@
 src/
 ├── policies/               # 政策参数
 │   ├── delayed_retirement.js  # 延迟退休规则
-│   ├── disbursement_plan.js   # 计发月数表
+│   ├── pension_system.js      # 养老保险制度
 │   └── unified_account_apr.js # 个人账户记账利率表（每年更新）
 ├── logic/                  # 计算逻辑（纯函数，无UI干扰）
-│   ├── retirement.js          # 退休年龄计算
 │   ├── account.js             # 个人账户复利计算
-│   └── pension.js             # 养老金计算
+│   ├── pension.js             # 养老金计算
+│   └── retirement.js          # 退休年龄计算
 ├── style/                  # UI层
 │   └── ????
 └── utils/                  # 工具函数
@@ -34,9 +34,12 @@ src/
 
 ## 说明书
 
-- `docs/01.功能设计/01.需求说明书.md` // 基本需求说明书
+- `docs/01.功能设计/01.基本页面需求.md` // 基本页面需求
+- `docs/01.功能设计/02.政策文档.md`   // 政策文档
+- `docs/01.功能设计/03.计算逻辑文档.md` // 计算逻辑文档
 - `docs/01.界面设计/01.需求说明书.md` // UI需求说明书
 - 实现代码应严格遵循需求文档中定义的计算公式和业务规则
+- 政策需注明数据来源
 
 ## 设计原则
 
