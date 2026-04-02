@@ -18,3 +18,52 @@ function calculateAnnualInterest(T, V, P, M, toFixed = false) {
 	return toFixed ? Number(total.toFixed(2)) : total;
 }
 
+/**
+ * 退休年个人账户储存额预估
+ * @param {Object} params 预测参数
+ * @param {boolean} toFixed 是否省略小数
+ */
+function predictAccountTotal({
+	currentBalance,    // 至上年末账户累计储存额 (T)
+	currentSalaryAvg,  // 当前社平工资 (W)
+	salaryGrowthRate,  // 社平工资增长率 (WR)
+	interestRate,      // 初始记账利率 (V)
+	interestGrowthRate,// 记账利率变动率 (VR)
+	retireAge,         // 预期退休年龄 (Y)
+	YOB,               // 出生年份 (B)
+	currentYear,       // 当前计算起始年份
+	futureContributionMonths, // 未来缴费总期数 (C)
+	contributionGear,             // 缴费档位 (G)
+	contributionType = 'employee' // 参保类型
+}, toFixed = false) {
+	// 初始化
+	let balance = currentBalance;
+	let salaryAvg = currentSalaryAvg;
+	let rate = interestRate;
+	let remainingC = futureContributionMonths;
+
+	// 退休年
+	const retireYear = YOB + retireAge;
+
+	// 入个人账户比例
+	const indRate = payoutStandard[contributionType].individualRate;
+
+	for (let year = currentYear; year < retireYear; year++) {
+		const monthlyP = remainingC ? salaryAvg * contributionGear * indRate : 0;
+		const monthlyM = remainingC > 12 ? 12 : remainingC;
+
+		balance = calculateAnnualInterest(balance, rate, monthlyP, monthlyM);
+
+		// 年度递增
+		salaryAvg *= (1 + salaryGrowthRate);
+		rate *= (1 + interestGrowthRate);
+		remainingC = Math.max(0, remainingC - 12);
+	}
+
+	return toFixed ? Number(balance.toFixed(2)) : balance;
+}
+
+module.exports = {
+	calculateAnnualInterest,
+	predictAccountTotal
+};
