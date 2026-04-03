@@ -29,7 +29,7 @@ src/
 │   └── retirement.js          # 退休年龄计算
 ├── style/                  # UI层
 │   └── ????
-└── utils/                  # 工具函数
+└── main.js                 # 前端主入口
 ```
 
 ## 说明书

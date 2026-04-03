@@ -1,4 +1,4 @@
-const { payoutStandard } = require('../policies/pension_system');
+import { payoutStandard } from '../policies/pension_system.js';
 
 /**
  * 个人账户每年计息公式
@@ -79,7 +79,7 @@ function predictAccountTotal({
 	};
 }
 
-module.exports = {
+export {
 	calculateAnnualInterest,
 	predictAccountTotal
 };

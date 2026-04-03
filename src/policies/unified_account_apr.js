@@ -24,7 +24,7 @@ function arpOfYear(year) {
 	return bookInterestRates[year] ?? Object.entries(bookInterestRates).sort((a, b) => a[0] - b[0]).pop()[1];
 }
 
-module.exports = {
+export {
 	bookInterestRates,
 	arpOfYear
 };

@@ -76,7 +76,7 @@ const delayedAge = {
  */
 const minYearOfPayout = (retireYear) => Math.min(Math.max(15, (retireYear - 2029) / 2 + 15), 20);
 
-module.exports = {
+export {
 	RetirementInfo,
 	delayedAge,
 	minYearOfPayout

@@ -1,4 +1,4 @@
-const { RetirementInfo } = require('../policies/delayed_retirement');
+import { RetirementInfo } from '../policies/delayed_retirement.js';
 
 /**
  * 计算退休信息
@@ -15,6 +15,6 @@ function calculateRetirement(YOB, MOB, personnelType) {
 	}
 }
 
-module.exports = {
+export {
 	calculateRetirement
 };

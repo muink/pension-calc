@@ -45,7 +45,7 @@ const disbursementMthsOfRetireAge = {
 	70:  56,
 };
 
-module.exports = {
+export {
 	payoutStandard,
 	cardinalityGear,
 	disbursementMthsOfRetireAge

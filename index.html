@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>养老金计算器</title>
+    <style>
+        .tab-content { padding: 20px; border: 1px solid #ccc; margin-top: 10px; }
+        nav button { padding: 10px 20px; cursor: pointer; }
+        table { border-collapse: collapse; width: 100%; max-width: 800px; }
+        td { padding: 8px; border: 1px solid #eee; }
+        input, select { width: 100%; padding: 4px; box-sizing: border-box; }
+        h1, h3 { margin-top: 0; }
+        hr { margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <nav>
+        <button onclick="showTab('retirement-tab')">法定退休年龄计算</button>
+        <button onclick="showTab('pension-tab')">职工养老保险待遇计算</button>
+    </nav>
+
+    <div id="retirement-tab" class="tab-content">
+        <h1>法定退休年龄计算</h1>
+        <table>
+            <tr>
+                <td>出生年月</td>
+                <td><input type="month" id="birth-date" value="1990-01"></td>
+            </tr>
+            <tr>
+                <td>人员类型</td>
+                <td><select id="personnel-type"></select></td>
+            </tr>
+        </table>
+        <hr>
+        <div>
+            <p><strong>法定退休年龄：</strong><span id="retire-age">-</span></p>
+            <p><strong>法定退休时间：</strong><span id="retire-date">-</span></p>
+            <p><strong>缴费年限要求：</strong><span id="payout-year">-</span></p>
+        </div>
+        <div>
+            <p><strong>弹性提前退休：</strong><span id="early-age">-</span></p>
+            <p><strong>弹性最早时间：</strong><span id="early-date">-</span></p>
+            <p><strong>缴费年限要求：</strong><span id="early-payout-year">-</span></p>
+        </div>
+        <div>
+            <p><strong>弹性延迟退休：</strong><span id="late-age">-</span></p>
+            <p><strong>弹性最晚时间：</strong><span id="late-date">-</span></p>
+            <p><strong>缴费年限要求：</strong><span id="late-payout-year">-</span></p>
+        </div>
+    </div>
+
+    <div id="pension-tab" class="tab-content" style="display:none;">
+        <h1>职工养老保险待遇计算</h1>
+        <table>
+            <tr>
+                <td>参保类型</td>
+                <td colspan="3"><select id="pension-type"></select></td>
+            </tr>
+            <tr>
+                <td>至上年末个人账户储存额(元)</td>
+                <td><input type="number" id="current-balance" value="50000"></td>
+                <td>已累计缴费期数(月)</td>
+                <td><input type="number" id="payout-months" value="120"></td>
+            </tr>
+            <tr>
+                <td>往期平均缴费档位</td>
+                <td><input type="number" id="avg-gear" value="1" step="0.1"></td>
+                <td>上年社平工资(元)</td>
+                <td><input type="number" id="salary-avg" value="8000"></td>
+            </tr>
+            <tr>
+                <td>预期退休年龄</td>
+                <td><input type="number" id="retire-target-age" value="65"></td>
+                <td>出生年份</td>
+                <td><input type="number" id="birth-year" value="1990"></td>
+            </tr>
+        </table>
+
+        <h3>未来预期:</h3>
+        <table>
+            <tr>
+                <td>未来缴费档位</td>
+                <td><input type="number" id="future-gear" value="1" step="0.1"></td>
+                <td>未来缴费期数(月)</td>
+                <td><input type="number" id="future-months" value="240"></td>
+            </tr>
+            <tr>
+                <td>未来社平工资增长率(%)</td>
+                <td><input type="number" id="salary-growth" value="3" step="0.1"></td>
+                <td>未来记账利率(%)</td>
+                <td><input type="number" id="book-interest-rate" value="3" step="0.1"></td>
+            </tr>
+            <tr>
+                <td>未来投资回报率(%)</td>
+                <td><input type="number" id="investment-rate" value="3" step="0.1"></td>
+                <td>未来记账利率增长率(%)</td>
+                <td><input type="number" id="book-interest-growth" value="0" step="0.1"></td>
+            </tr>
+            <tr>
+                <td>未来投资回报增长率(%)</td>
+                <td><input type="number" id="investment-growth" value="0" step="0.1"></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+        <hr>
+        <div>
+            <p><strong>退休年份：</strong><span id="calc-retire-year">-</span></p>
+            <p><strong>退休个人账户储存额：</strong><span id="calc-account-total">-</span></p>
+            <p><strong>每月基本养老金总额：</strong><span id="calc-total-pension">-</span></p>
+            <p><strong>基础统筹养老金：</strong><span id="calc-basic-pension">-</span> | <strong>个人账户养老金：</strong><span id="calc-ind-pension">-</span></p>
+        </div>
+    </div>
+
+    <script src="src/main.js" type="module"></script>
+    <script>
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+</body>
+</html>

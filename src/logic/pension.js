@@ -22,6 +22,6 @@ function calculateMonthlyPension({
 	};
 }
 
-module.exports = {
+export {
 	calculateMonthlyPension
 };
