@@ -94,6 +94,9 @@ function updateRetirement() {
 	document.getElementById('late-payout-year').textContent = `${result.latePayoutYear}年`;
 }
 
+let lastPersonnelType = null;
+let lastBirthYear = null;
+
 function updatePension() {
 	const type = document.getElementById('pension-type').value;
 	const currentBalance = Number(document.getElementById('current-balance').value);
@@ -131,6 +134,15 @@ function updatePension() {
 
 		retireAgeInput.min = minAge;
 		retireAgeInput.max = maxAge;
+
+		// 如果人员类型改变（如切换性别）或出生年份改变，自动重置为法定退休年龄
+		if ((lastPersonnelType && lastPersonnelType !== personnelType) ||
+			(lastBirthYear && lastBirthYear !== birthYear)) {
+			targetRetireAge = policyInfo.retireAge[0];
+			retireAgeInput.value = targetRetireAge;
+		}
+		lastPersonnelType = personnelType;
+		lastBirthYear = birthYear;
 
 		// 获取退休年龄限制 (基于政策)
 		if (targetRetireAge < minAge) {
