@@ -55,7 +55,7 @@ function init() {
 	document.getElementById('personnel-type').addEventListener('change', updateRetirement);
 
 	const pensionInputs = [
-		'pension-type', 'current-balance', 'payout-months', 'avg-gear',
+		'pension-type', 'current-balance', 'payout-years', 'avg-gear',
 		'salary-avg', 'retire-target-age', 'birth-year', 'future-gear',
 		'future-months', 'salary-growth', 'book-interest-rate',
 		'investment-rate', 'book-interest-growth', 'investment-growth'
@@ -93,7 +93,7 @@ function updateRetirement() {
 function updatePension() {
 	const type = document.getElementById('pension-type').value;
 	const currentBalance = Number(document.getElementById('current-balance').value);
-	const payoutMonths = Number(document.getElementById('payout-months').value);
+	const payoutYears = Number(document.getElementById('payout-years').value);
 
 	// 输入值为百分比，逻辑中需除以 100 转回倍数
 	const avgGear = Number(document.getElementById('avg-gear').value) / 100;
@@ -136,7 +136,7 @@ function updatePension() {
 	const pensionResult = calculateMonthlyPension({
 		retireSalaryAvg,
 		avgContributionGear: avgGear,
-		totalPayoutYears: (payoutMonths + futureMonths) / 12,
+		totalPayoutYears: payoutYears + futureMonths / 12,
 		accountTotal: accountResult.total,
 		disbursementMths: m
 	});
