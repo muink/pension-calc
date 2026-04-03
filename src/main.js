@@ -63,6 +63,10 @@ function init() {
 	pensionInputs.forEach(id => {
 		document.getElementById(id).addEventListener('input', updatePension);
 	});
+	// 绑定性别单选框事件
+	document.querySelectorAll('input[name="gender"]').forEach(radio => {
+		radio.addEventListener('change', updatePension);
+	});
 
 	updateRetirement();
 	updatePension();
@@ -100,9 +104,12 @@ function updatePension() {
 	const futureGear = Number(document.getElementById('future-gear').value) / 100;
 
 	const salaryAvg = Number(document.getElementById('salary-avg').value);
-	const targetRetireAge = Number(document.getElementById('retire-target-age').value);
+	const retireAgeInput = document.getElementById('retire-target-age');
+	let targetRetireAge = Number(retireAgeInput.value);
+
 	const birthYear = Number(document.getElementById('birth-year').value);
-	const futureMonths = Number(document.getElementById('future-months').value);
+	const futureMonthsInput = document.getElementById('future-months');
+	let futureMonths = Number(futureMonthsInput.value);
 
 	const salaryGrowth = Number(document.getElementById('salary-growth').value) / 100;
 	const bookInterestRate = Number(document.getElementById('book-interest-rate').value) / 100;
@@ -111,6 +118,48 @@ function updatePension() {
 	const investmentGrowth = Number(document.getElementById('investment-growth').value) / 100;
 
 	const currentYear = new Date().getFullYear();
+
+	// 从 性别Tab 获取人员类型
+	const personnelType = document.querySelector('input[name="gender"]:checked').value;
+
+	// 设定退休年龄限制 (基于政策)
+	// 计算退休政策信息 (假定出生月份为1月)
+	const policyInfo = calculateRetirement(birthYear, 1, personnelType);
+	if (policyInfo) {
+		const minAge = policyInfo.earlyAge[0];
+		const maxAge = policyInfo.lateAge[0];
+
+		retireAgeInput.min = minAge;
+		retireAgeInput.max = maxAge;
+
+		// 获取退休年龄限制 (基于政策)
+		if (targetRetireAge < minAge) {
+			targetRetireAge = minAge;
+			retireAgeInput.value = targetRetireAge;
+		} else if (targetRetireAge > maxAge) {
+			targetRetireAge = maxAge;
+			retireAgeInput.value = targetRetireAge;
+		}
+	}
+
+	// 更新未来缴费期数限制
+	const retireYear = birthYear + targetRetireAge;
+	let minMonths = 0;
+	if (policyInfo)
+		minMonths = Math.max(0, Math.ceil((policyInfo.earlyPayoutYear - payoutYears) * 12));
+	const maxMonths = Math.max(minMonths, (retireYear - currentYear) * 12);
+
+	futureMonthsInput.min = minMonths;
+	futureMonthsInput.max = maxMonths;
+
+	// 如果当前值超出范围，则自动修正
+	if (futureMonths < minMonths) {
+		futureMonths = minMonths;
+		futureMonthsInput.value = futureMonths;
+	} else if (futureMonths > maxMonths) {
+		futureMonths = maxMonths;
+		futureMonthsInput.value = futureMonths;
+	}
 
 	const accountResult = predictAccountTotal({
 		currentBalance,
@@ -128,7 +177,6 @@ function updatePension() {
 		contributionType: type
 	}, true);
 
-	const retireYear = birthYear + targetRetireAge;
 	const yearsToRetire = retireYear - currentYear;
 	const retireSalaryAvg = salaryAvg * Math.pow(1 + salaryGrowth, yearsToRetire);
 	const m = disbursementMthsOfRetireAge[targetRetireAge] || (targetRetireAge < 40 ? 233 : 56);
@@ -147,5 +195,4 @@ function updatePension() {
 	document.getElementById('calc-basic-pension').textContent = `${pensionResult.basicPension.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 	document.getElementById('calc-ind-pension').textContent = `${pensionResult.individualPension.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 }
-
 init();
