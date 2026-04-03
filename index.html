@@ -27,7 +27,7 @@
         <table>
             <tr>
                 <td>出生年月</td>
-                <td><input type="month" id="birth-date" value="1990-01"></td>
+                <td><input type="month" id="birth-date" value="1970-01"></td>
             </tr>
             <tr>
                 <td>人员类型</td>
@@ -61,7 +61,7 @@
             </tr>
             <tr>
                 <td>至上年末个人账户储存额(元)</td>
-                <td><input type="number" id="current-balance" value="50000"></td>
+                <td><input type="number" id="current-balance" value="30000"></td>
                 <td>已累计缴费期数(月)</td>
                 <td><input type="number" id="payout-months" value="120"></td>
             </tr>
@@ -70,17 +70,17 @@
                 <td>
                     <div class="gear-container">
                         <select class="gear-presets" data-target="avg-gear"><option value="">预设...</option></select>
-                        <input type="number" id="avg-gear" value="100"> %
+                        <input type="number" id="avg-gear" value="60"> %
                     </div>
                 </td>
                 <td>上年社平工资(元)</td>
-                <td><input type="number" id="salary-avg" value="8000"></td>
+                <td><input type="number" id="salary-avg" value="5000"></td>
             </tr>
             <tr>
                 <td>预期退休年龄</td>
-                <td><input type="number" id="retire-target-age" value="65"></td>
+                <td><input type="number" id="retire-target-age" value="60"></td>
                 <td>出生年份</td>
-                <td><input type="number" id="birth-year" value="1990"></td>
+                <td><input type="number" id="birth-year" value="1970"></td>
             </tr>
         </table>
 
@@ -91,7 +91,7 @@
                 <td>
                     <div class="gear-container">
                         <select class="gear-presets" data-target="future-gear"><option value="">预设...</option></select>
-                        <input type="number" id="future-gear" value="100"> %
+                        <input type="number" id="future-gear" value="60"> %
                     </div>
                 </td>
                 <td>未来缴费期数(月)</td>
@@ -99,21 +99,21 @@
             </tr>
             <tr>
                 <td>未来社平工资增长率(%)</td>
-                <td><input type="number" id="salary-growth" value="3" step="0.1"></td>
-                <td>未来记账利率(%)</td>
-                <td><input type="number" id="book-interest-rate" value="3" step="0.1"></td>
+                <td><input type="number" id="salary-growth" value="2" step="0.1"></td>
+                <td></td>
+                <td></td>
             </tr>
             <tr>
                 <td>未来投资回报率(%)</td>
-                <td><input type="number" id="investment-rate" value="3" step="0.1"></td>
-                <td>未来记账利率增长率(%)</td>
-                <td><input type="number" id="book-interest-growth" value="0" step="0.1"></td>
+                <td><input type="number" id="investment-rate" value="1.5" step="0.1"></td>
+                <td>未来记账利率(%)</td>
+                <td><input type="number" id="book-interest-rate" value="1.5" step="0.1"></td>
             </tr>
             <tr>
                 <td>未来投资回报增长率(%)</td>
                 <td><input type="number" id="investment-growth" value="0" step="0.1"></td>
-                <td></td>
-                <td></td>
+                <td>未来记账利率增长率(%)</td>
+                <td><input type="number" id="book-interest-growth" value="0" step="0.1"></td>
             </tr>
         </table>
         <hr>
