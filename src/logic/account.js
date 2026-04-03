@@ -39,8 +39,7 @@ function predictAccountTotal({
 	contributionType = 'employee' // 参保类型
 }, toFixed = false) {
 	// 初始化
-	let costC = 0;
-	let balanceC = 0;
+	let cost = 0;
 	let balance = currentBalance;
 	let salaryAvg = currentSalaryAvg;
 	let vrate = interestRate;
@@ -60,9 +59,8 @@ function predictAccountTotal({
 		const monthlyP = remainingC ? salaryAvg * contributionGear * indRate : 0;
 		const monthlyM = remainingC > 12 ? 12 : remainingC;
 
-		costC =    calculateAnnualInterest(costC,    qrate, mthsCost, monthlyM);
-		balanceC = calculateAnnualInterest(balanceC, vrate, monthlyP, monthlyM);
-		balance =  calculateAnnualInterest(balance,  vrate,        0, monthlyM);
+		cost =     calculateAnnualInterest(cost,    qrate, mthsCost, monthlyM);
+		balance =  calculateAnnualInterest(balance, vrate, monthlyP, monthlyM);
 
 		// 年度递增
 		salaryAvg *= (1 + salaryGrowthRate);
@@ -72,10 +70,8 @@ function predictAccountTotal({
 	}
 
 	return {
-		costC: toFixed ? Number(costC.toFixed(2)) : costC,          // 新入成本本息
-		balanceC: toFixed ? Number(balanceC.toFixed(2)) : balanceC, // 新入个人账户本息
-		balance: toFixed ? Number(balance.toFixed(2)) : balance,    // 已存个人账户本息
-		total: toFixed ? Number((balanceC + balance).toFixed(2)) : balanceC + balance
+		cost: toFixed ? Number(cost.toFixed(2)) : cost,       // 成本本息
+		total: toFixed ? Number(balance.toFixed(2)) : balance // 个人账户本息
 	};
 }
 
