@@ -24,43 +24,59 @@ function calculateAnnualInterest(T, V, P, M, toFixed = false) {
  * @param {boolean} toFixed 是否省略小数
  */
 function predictAccountTotal({
-	currentBalance,    // 至上年末账户累计储存额 (T)
-	currentSalaryAvg,  // 当前社平工资 (W)
-	salaryGrowthRate,  // 社平工资增长率 (WR)
-	interestRate,      // 初始记账利率 (V)
-	interestGrowthRate,// 记账利率变动率 (VR)
-	retireAge,         // 预期退休年龄 (Y)
-	YOB,               // 出生年份 (B)
-	currentYear,       // 当前计算起始年份
+	currentBalance,                 // 至上年末账户累计储存额 (T)
+	currentSalaryAvg,               // 当前社平工资 (W)
+	salaryGrowthRate,               // 社平工资增长率 (WR)
+	interestRate,                   // 初始记账利率 (V)
+	interestGrowthRate,             // 记账利率变动率 (VR)
+	investmentReturneRate,          // 个人投资回报率 (Q)
+	investmentReturneRateGrowthRate,// 个人投资回报率变动率 (QR)
+	retireAge,                      // 预期退休年龄 (Y)
+	YOB,                            // 出生年份 (B)
+	currentYear,                    // 当前计算起始年份
 	futureContributionMonths, // 未来缴费总期数 (C)
 	contributionGear,             // 缴费档位 (G)
 	contributionType = 'employee' // 参保类型
 }, toFixed = false) {
 	// 初始化
+	let costC = 0;
+	let balanceC = 0;
 	let balance = currentBalance;
 	let salaryAvg = currentSalaryAvg;
-	let rate = interestRate;
+	let vrate = interestRate;
+	let qrate = investmentReturneRate;
 	let remainingC = futureContributionMonths;
 
 	// 退休年
 	const retireYear = YOB + retireAge;
 
+	// 个人缴费比例
+	const persRate = payoutStandard[contributionType].personalRate;
 	// 入个人账户比例
 	const indRate = payoutStandard[contributionType].individualRate;
 
 	for (let year = currentYear; year < retireYear; year++) {
+		const mthsCost = remainingC ? salaryAvg * contributionGear * persRate : 0;
 		const monthlyP = remainingC ? salaryAvg * contributionGear * indRate : 0;
 		const monthlyM = remainingC > 12 ? 12 : remainingC;
 
-		balance = calculateAnnualInterest(balance, rate, monthlyP, monthlyM);
+		costC =    calculateAnnualInterest(costC,    qrate, mthsCost, monthlyM);
+		balanceC = calculateAnnualInterest(balanceC, vrate, monthlyP, monthlyM);
+		balance =  calculateAnnualInterest(balance,  vrate,        0, monthlyM);
 
 		// 年度递增
 		salaryAvg *= (1 + salaryGrowthRate);
-		rate *= (1 + interestGrowthRate);
+		vrate *= (1 + interestGrowthRate);
+		qrate *= (1 + investmentReturneRateGrowthRate);
 		remainingC = Math.max(0, remainingC - 12);
 	}
 
-	return toFixed ? Number(balance.toFixed(2)) : balance;
+	return {
+		costC: toFixed ? Number(costC.toFixed(2)) : costC,          // 新入成本本息
+		balanceC: toFixed ? Number(balanceC.toFixed(2)) : balanceC, // 新入个人账户本息
+		balance: toFixed ? Number(balance.toFixed(2)) : balance,    // 已存个人账户本息
+		total: toFixed ? Number((balanceC + balance).toFixed(2)) : balanceC + balance
+	};
 }
 
 module.exports = {
