@@ -7,9 +7,11 @@
     <style>
         .tab-content { padding: 20px; border: 1px solid #ccc; margin-top: 10px; }
         nav button { padding: 10px 20px; cursor: pointer; }
-        table { border-collapse: collapse; width: 100%; max-width: 800px; }
+        table { border-collapse: collapse; width: 100%; max-width: 900px; }
         td { padding: 8px; border: 1px solid #eee; }
-        input, select { width: 100%; padding: 4px; box-sizing: border-box; }
+        input, select { padding: 4px; box-sizing: border-box; }
+        .gear-container { display: flex; gap: 5px; align-items: center; }
+        .gear-container input { width: 80px; }
         h1, h3 { margin-top: 0; }
         hr { margin: 20px 0; }
     </style>
@@ -64,8 +66,13 @@
                 <td><input type="number" id="payout-months" value="120"></td>
             </tr>
             <tr>
-                <td>往期平均缴费档位</td>
-                <td><input type="number" id="avg-gear" value="1" step="0.1"></td>
+                <td>往期平均缴费档位(%)</td>
+                <td>
+                    <div class="gear-container">
+                        <select class="gear-presets" data-target="avg-gear"><option value="">预设...</option></select>
+                        <input type="number" id="avg-gear" value="100"> %
+                    </div>
+                </td>
                 <td>上年社平工资(元)</td>
                 <td><input type="number" id="salary-avg" value="8000"></td>
             </tr>
@@ -80,8 +87,13 @@
         <h3>未来预期:</h3>
         <table>
             <tr>
-                <td>未来缴费档位</td>
-                <td><input type="number" id="future-gear" value="1" step="0.1"></td>
+                <td>未来缴费档位(%)</td>
+                <td>
+                    <div class="gear-container">
+                        <select class="gear-presets" data-target="future-gear"><option value="">预设...</option></select>
+                        <input type="number" id="future-gear" value="100"> %
+                    </div>
+                </td>
                 <td>未来缴费期数(月)</td>
                 <td><input type="number" id="future-months" value="240"></td>
             </tr>

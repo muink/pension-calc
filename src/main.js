@@ -2,10 +2,10 @@ import { calculateRetirement } from './logic/retirement.js';
 import { predictAccountTotal } from './logic/account.js';
 import { calculateMonthlyPension } from './logic/pension.js';
 import { delayedAge } from './policies/delayed_retirement.js';
-import { payoutStandard, disbursementMthsOfRetireAge } from './policies/pension_system.js';
+import { payoutStandard, disbursementMthsOfRetireAge, cardinalityGear } from './policies/pension_system.js';
 
-// Initial state and selection population
 function init() {
+	// 填充人员类型
 	const personnelSelect = document.getElementById('personnel-type');
 	Object.entries(delayedAge).forEach(([key, val]) => {
 		const opt = document.createElement('option');
@@ -14,6 +14,7 @@ function init() {
 		personnelSelect.appendChild(opt);
 	});
 
+	// 填充参保类型
 	const pensionTypeSelect = document.getElementById('pension-type');
 	Object.entries(payoutStandard).forEach(([key, val]) => {
 		const opt = document.createElement('option');
@@ -22,11 +23,37 @@ function init() {
 		pensionTypeSelect.appendChild(opt);
 	});
 
-	// Add event listeners for retirement calculation
+	// 填充档位预设并设置限制
+	const gearPresets = document.querySelectorAll('.gear-presets');
+	gearPresets.forEach(select => {
+		cardinalityGear.PRESET.forEach(gear => {
+			const opt = document.createElement('option');
+			const percent = (gear * 100).toFixed(0);
+			opt.value = percent;
+			opt.textContent = `${percent}%`;
+			select.appendChild(opt);
+		});
+
+		const targetId = select.getAttribute('data-target');
+		const targetInput = document.getElementById(targetId);
+
+		// 下拉框改变时同步到输入框
+		select.addEventListener('change', () => {
+			if (select.value) {
+				targetInput.value = select.value;
+				updatePension();
+			}
+		});
+
+		// 设置输入框范围限制 (60% - 300%)
+		targetInput.min = cardinalityGear.MIN * 100;
+		targetInput.max = cardinalityGear.MAX * 100;
+	});
+
+	// 绑定事件
 	document.getElementById('birth-date').addEventListener('input', updateRetirement);
 	document.getElementById('personnel-type').addEventListener('change', updateRetirement);
 
-	// Add event listeners for pension calculation
 	const pensionInputs = [
 		'pension-type', 'current-balance', 'payout-months', 'avg-gear',
 		'salary-avg', 'retire-target-age', 'birth-year', 'future-gear',
@@ -34,11 +61,9 @@ function init() {
 		'investment-rate', 'book-interest-growth', 'investment-growth'
 	];
 	pensionInputs.forEach(id => {
-		const el = document.getElementById(id);
-		el.addEventListener('input', updatePension);
+		document.getElementById(id).addEventListener('input', updatePension);
 	});
 
-	// Initial calculations
 	updateRetirement();
 	updatePension();
 }
@@ -69,13 +94,16 @@ function updatePension() {
 	const type = document.getElementById('pension-type').value;
 	const currentBalance = Number(document.getElementById('current-balance').value);
 	const payoutMonths = Number(document.getElementById('payout-months').value);
-	const avgGear = Number(document.getElementById('avg-gear').value);
+
+	// 输入值为百分比，逻辑中需除以 100 转回倍数
+	const avgGear = Number(document.getElementById('avg-gear').value) / 100;
+	const futureGear = Number(document.getElementById('future-gear').value) / 100;
+
 	const salaryAvg = Number(document.getElementById('salary-avg').value);
 	const targetRetireAge = Number(document.getElementById('retire-target-age').value);
 	const birthYear = Number(document.getElementById('birth-year').value);
-
-	const futureGear = Number(document.getElementById('future-gear').value);
 	const futureMonths = Number(document.getElementById('future-months').value);
+
 	const salaryGrowth = Number(document.getElementById('salary-growth').value) / 100;
 	const bookInterestRate = Number(document.getElementById('book-interest-rate').value) / 100;
 	const investmentRate = Number(document.getElementById('investment-rate').value) / 100;
@@ -84,7 +112,6 @@ function updatePension() {
 
 	const currentYear = new Date().getFullYear();
 
-	// 1. Predict Account Total
 	const accountResult = predictAccountTotal({
 		currentBalance,
 		currentSalaryAvg: salaryAvg,
@@ -101,16 +128,11 @@ function updatePension() {
 		contributionType: type
 	}, true);
 
-	// 2. Final Salary at retirement (estimate)
 	const retireYear = birthYear + targetRetireAge;
 	const yearsToRetire = retireYear - currentYear;
-	// We use the salary at retirement year (actually should be the year before retirement for basis)
 	const retireSalaryAvg = salaryAvg * Math.pow(1 + salaryGrowth, yearsToRetire);
-
-	// 3. Disbursement Months
 	const m = disbursementMthsOfRetireAge[targetRetireAge] || (targetRetireAge < 40 ? 233 : 56);
 
-	// 4. Monthly Pension
 	const pensionResult = calculateMonthlyPension({
 		retireSalaryAvg,
 		avgContributionGear: avgGear,
@@ -126,5 +148,4 @@ function updatePension() {
 	document.getElementById('calc-ind-pension').textContent = `${pensionResult.individualPension.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 }
 
-// Start the app
 init();
