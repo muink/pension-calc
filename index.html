@@ -60,79 +60,97 @@
             </div>
         </div>
 
-    <div id="pension-tab" class="tab-content" style="display:none;">
-        <h1>职工养老保险待遇计算</h1>
-        <table>
-            <tr>
-                <td>性别</td>
-                <td>
-                    <label><input type="radio" name="gender" value="male" checked> 男</label>
-                    <label><input type="radio" name="gender" value="female55"> 女</label>
-                </td>
-                <td>参保类型</td>
-                <td colspan="3"><select id="pension-type"></select></td>
-            </tr>
-            <tr>
-                <td>至上年末个人账户储存额(元)</td>
-                <td><input type="number" id="current-balance" value="30000"></td>
-                <td>至上年末已累计缴费年数</td>
-                <td><input type="number" id="payout-years" value="10"></td>
-            </tr>
-            <tr>
-                <td>往期平均缴费档位(%)</td>
-                <td>
-                    <div class="gear-container">
-                        <select class="gear-presets" data-target="avg-gear"><option value="">预设...</option></select>
-                        <input type="number" id="avg-gear" value="60"> %
-                    </div>
-                </td>
-                <td>上年社平工资(元)</td>
-                <td><input type="number" id="salary-avg" value="5000"></td>
-            </tr>
-            <tr>
-                <td>预期退休年龄</td>
-                <td><input type="number" id="retire-target-age" value="60"></td>
-                <td>出生年份</td>
-                <td><input type="number" id="birth-year" value="1970"></td>
-            </tr>
-        </table>
+        <div id="pension-tab" class="tab-content" style="display:none;">
+            <h3>基本信息</h3>
+            <table>
+                <tr>
+                    <td>性别</td>
+                    <td>
+                        <label><input type="radio" name="gender" value="male" checked> 男</label>
+                        <label><input type="radio" name="gender" value="female55"> 女</label>
+                    </td>
+                    <td>参保类型</td>
+                    <td><select id="pension-type"></select></td>
+                </tr>
+                <tr>
+                    <td>至上年末个人账户储存额(元)</td>
+                    <td><input type="number" id="current-balance" value="30000"></td>
+                    <td>至上年末累计缴费年数</td>
+                    <td><input type="number" id="payout-years" value="10"></td>
+                </tr>
+                <tr>
+                    <td>往期平均缴费档位(%)</td>
+                    <td>
+                        <div class="gear-container">
+                            <select class="gear-presets" data-target="avg-gear"><option value="">预设...</option></select>
+                            <input type="number" id="avg-gear" value="60"> %
+                        </div>
+                    </td>
+                    <td>上年社平工资(元)</td>
+                    <td><input type="number" id="salary-avg" value="5000"></td>
+                </tr>
+                <tr>
+                    <td>预期退休年龄</td>
+                    <td><input type="number" id="retire-target-age" value="60"></td>
+                    <td>出生年份</td>
+                    <td><input type="number" id="birth-year" value="1970"></td>
+                </tr>
+            </table>
 
-        <h3>未来预期:</h3>
-        <table>
-            <tr>
-                <td>未来缴费档位(%)</td>
-                <td>
-                    <div class="gear-container">
-                        <select class="gear-presets" data-target="future-gear"><option value="">预设...</option></select>
-                        <input type="number" id="future-gear" value="60"> %
-                    </div>
-                </td>
-                <td>未来缴费期数(月)</td>
-                <td><input type="number" id="future-months" value="240"></td>
-            </tr>
-            <tr>
-                <td>个人投资回报率(%)</td>
-                <td><input type="number" id="investment-rate" value="1.5" step="0.1"></td>
-                <td>未来社平工资增长率(%)</td>
-                <td><input type="number" id="salary-growth" value="2" step="0.1"></td>
-            </tr>
-            <tr>
-                <td>未来记账利率(%)</td>
-                <td><input type="number" id="book-interest-rate" value="1.5" step="0.1"></td>
-                <td>未来记账利率增长率(%)</td>
-                <td><input type="number" id="book-interest-growth" value="0" step="0.1"></td>
-            </tr>
-        </table>
-        <hr>
-        <div>
-            <p><strong>退休年份：</strong><span id="calc-retire-year">-</span></p>
-            <p><strong>退休个人缴费总额(估算值)：</strong><span id="calc-total-cost">-</span></p>
-            <p><strong>退休个人账户储存额：</strong><span id="calc-account-total">-</span></p>
-            <p><strong>每月基本养老金总额：</strong><span id="calc-total-pension">-</span></p>
-            <p><strong>基础统筹养老金：</strong><span id="calc-basic-pension">-</span> | <strong>个人账户养老金：</strong><span id="calc-ind-pension">-</span></p>
-            <p><strong>回本年数(估算值)：</strong><span id="calc-break-even-years">-</span></p>
+            <h3>未来预期</h3>
+            <table>
+                <tr>
+                    <td>未来缴费档位(%)</td>
+                    <td>
+                        <div class="gear-container">
+                            <select class="gear-presets" data-target="future-gear"><option value="">预设...</option></select>
+                            <input type="number" id="future-gear" value="60"> %
+                        </div>
+                    </td>
+                    <td>未来缴费期数(月)</td>
+                    <td><input type="number" id="future-months" value="240"></td>
+                </tr>
+                <tr>
+                    <td>个人投资回报率(%)</td>
+                    <td><input type="number" id="investment-rate" value="1.5" step="0.1"></td>
+                    <td>未来社平工资增长率(%)</td>
+                    <td><input type="number" id="salary-growth" value="2" step="0.1"></td>
+                </tr>
+                <tr>
+                    <td>未来记账利率(%)</td>
+                    <td><input type="number" id="book-interest-rate" value="1.5" step="0.1"></td>
+                    <td>未来记账利率增长率(%)</td>
+                    <td><input type="number" id="book-interest-growth" value="0" step="0.1"></td>
+                </tr>
+            </table>
+
+            <div class="results">
+                <div class="result-card">
+                    <h3>预计退休年份</h3>
+                    <p id="calc-retire-year">-</p>
+                </div>
+                <div class="result-card">
+                    <h3>退休个人缴费总额(估算值)</h3>
+                    <p id="calc-total-cost">-</p>
+                </div>
+                <div class="result-card">
+                    <h3>退休个人账户总额</h3>
+                    <p id="calc-account-total">-</p>
+                </div>
+                <div class="result-card">
+                    <h3>每月基本养老金总额</h3>
+                    <p id="calc-total-pension" style="color: #28a745;">-</p>
+                </div>
+                <div class="result-card">
+                    <h3>基础统筹 / 个人账户</h3>
+                    <p><small id="calc-basic-pension">-</small> / <small id="calc-ind-pension">-</small></p>
+                </div>
+                <div class="result-card">
+                    <h3>回本年数(估算值)</h3>
+                    <p id="calc-break-even-years">-</p>
+                </div>
+            </div>
         </div>
-    </div>
     </div>
 
     <script src="src/main.js" type="module"></script>
