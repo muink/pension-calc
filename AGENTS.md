@@ -30,7 +30,7 @@ src/
 │   ├── pension.js             # 养老金计算
 │   └── retirement.js          # 退休年龄计算
 ├── style/                  # UI层
-│   └── ????
+│   └── main.css            # CSS主入口
 └── main.js                 # 前端主入口
 ```
 
