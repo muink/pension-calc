@@ -21,6 +21,7 @@
 ```
 src/
 ├── policies/               # 政策参数
+│   ├── avg_social_wage.js     # 历年社平工资（每年更新）
 │   ├── delayed_retirement.js  # 延迟退休规则
 │   ├── pension_system.js      # 养老保险制度
 │   └── unified_account_apr.js # 个人账户记账利率表（每年更新）
