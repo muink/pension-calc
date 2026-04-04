@@ -105,7 +105,6 @@ td {
 td:first-child {
     background-color: var(--header-bg);
     font-weight: 500;
-    width: 35%;
 }
 
 input, select {
