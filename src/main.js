@@ -209,7 +209,20 @@ function updatePension() {
 		disbursementMths: m
 	});
 
-	const totalCost = accountResult.cost * (1 + investmentRate) ** (yearsToRetire + payoutYears +1);
+	const contributionYears = yearsToRetire + payoutYears + 1;
+	const totalCost = (function calculateFutureValueOptimized(cost, years, rate) {
+		if (years <= 0) return 0;
+		// 如果利率為 0，結果就是 cost 本身
+		if (rate === 0) return cost;
+
+		const costPerYear = cost / years; // 每一份的大小
+		const q = 1 + rate;    // 公比
+
+		// totalValue = costPerYear * ∑[(1+rate)^n] (n为各年，且1≤n≤years)
+		const totalValue = costPerYear * q * (Math.pow(q, years) - 1) / rate; // 等比级数和
+
+		return totalValue;
+	}(accountResult.cost, contributionYears, investmentRate));
 	const breakEvenMths = Math.ceil(totalCost / pensionResult.total);
 
 	document.getElementById('calc-retire-year').textContent = `${retireYear}年`;
