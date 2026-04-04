@@ -96,6 +96,7 @@ function updateRetirement() {
 
 let lastPersonnelType = null;
 let lastBirthYear = null;
+let lastTargetRetireAge = null;
 
 function updatePension() {
 	const type = document.getElementById('pension-type').value;
@@ -158,6 +159,13 @@ function updatePension() {
 	if (policyInfo)
 		minMonths = Math.max(0, Math.ceil((policyInfo.earlyPayoutYear - payoutYears) * 12));
 	const maxMonths = Math.max(minMonths, (retireYear - currentYear) * 12);
+
+	// 如果预期退休年龄改变，自动重置未来缴费期数为最大值
+	if (lastTargetRetireAge !== null && lastTargetRetireAge !== targetRetireAge) {
+		futureMonths = maxMonths;
+		futureMonthsInput.value = futureMonths;
+	}
+	lastTargetRetireAge = targetRetireAge;
 
 	futureMonthsInput.min = minMonths;
 	futureMonthsInput.max = maxMonths;
