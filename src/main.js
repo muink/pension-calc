@@ -182,6 +182,8 @@ function updatePension() {
 		currentYear: currentYear,
 		futureContributionMonths: futureMonths,
 		futureContributionGear: futureGear,
+		payoutYears: payoutYears,
+		avgContributionGear: avgGear,
 		contributionType: type
 	}, true);
 

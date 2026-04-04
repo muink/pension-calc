@@ -1,3 +1,4 @@
+import { avgWageOverYears } from '../policies/avg_social_wage.js';
 import { payoutStandard } from '../policies/pension_system.js';
 
 /**
@@ -19,6 +20,26 @@ function calculateAnnualInterest(T, V, P, M, toFixed = false) {
 }
 
 /**
+ * 历年个人缴费总额计算公式
+ * @param {number} T 至上年末账户累计储存额
+ * @param {number} F 至上年末已累计缴费年数
+ * @param {number} E 往期缴费档位
+ * @param {number} persRate 个人缴费比例
+ * @param {number} currentYear 当前计算起始年份
+ * @param {number} interestRate 初始记账利率
+ * @returns {number} 历年个人缴费总额
+ */
+function previousPayoutTotal(T, F, E, persRate, currentYear, interestRate) {
+	const defPayout = T / ((1 + interestRate) ** F) / F;
+
+	let total = 0;
+	for (let year = currentYear - F -1; year < currentYear; year++) {
+		total += avgWageOverYears[year] ? (avgWageOverYears[year] * E * persRate * 12) : defPayout;
+	}
+	return total;
+}
+
+/**
  * 退休年个人账户储存额预估
  * @param {Object} params 预测参数
  * @param {boolean} toFixed 是否省略小数
@@ -34,10 +55,11 @@ function predictAccountTotal({
 	currentYear,                    // 当前计算起始年份
 	futureContributionMonths, // 未来缴费总期数 (C)
 	futureContributionGear,       // 未来缴费档位 (G)
+	payoutYears,                  // 往期缴费年数 (F)
+	avgContributionGear,          // 往期缴费档位 (E)
 	contributionType = 'employee' // 参保类型 (D)
 }, toFixed = false) {
 	// 初始化
-	let cost = 0;
 	let balance = currentBalance;
 	let salaryAvg = currentSalaryAvg;
 	let rate = interestRate;
@@ -51,13 +73,15 @@ function predictAccountTotal({
 	// 入个人账户比例
 	const indRate = payoutStandard[contributionType].individualRate;
 
+	let cost = previousPayoutTotal(currentBalance, payoutYears, avgContributionGear, persRate, currentYear, interestRate);
+
 	for (let year = currentYear; year < retireYear; year++) {
 		const mthsCost = remainingC ? salaryAvg * futureContributionGear * persRate : 0;
 		const monthlyP = remainingC ? salaryAvg * futureContributionGear * indRate : 0;
 		const monthlyM = remainingC > 12 ? 12 : remainingC;
 
-		cost =     calculateAnnualInterest(cost,       0, mthsCost, monthlyM);
-		balance =  calculateAnnualInterest(balance, rate, monthlyP, monthlyM);
+		cost =    calculateAnnualInterest(cost,       0, mthsCost, monthlyM);
+		balance = calculateAnnualInterest(balance, rate, monthlyP, monthlyM);
 
 		// 年度递增
 		salaryAvg *= (1 + salaryGrowthRate);
@@ -66,7 +90,7 @@ function predictAccountTotal({
 	}
 
 	return {
-		cost: toFixed ? Number(cost.toFixed(2)) : cost,       // 成本本息
+		cost: toFixed ? Number(cost.toFixed(2)) : cost,       // 成本(不含利息)
 		total: toFixed ? Number(balance.toFixed(2)) : balance // 个人账户本息
 	};
 }
