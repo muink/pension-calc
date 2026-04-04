@@ -4,53 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>养老金计算器</title>
-    <style>
-        .tab-content { padding: 20px; border: 1px solid #ccc; margin-top: 10px; }
-        nav button { padding: 10px 20px; cursor: pointer; }
-        table { border-collapse: collapse; width: 100%; max-width: 900px; }
-        td { padding: 8px; border: 1px solid #eee; }
-        input, select { padding: 4px; box-sizing: border-box; }
-        .gear-container { display: flex; gap: 5px; align-items: center; }
-        .gear-container input { width: 80px; }
-        h1, h3 { margin-top: 0; }
-        hr { margin: 20px 0; }
-    </style>
+    <link rel="stylesheet" href="src/style/main.css">
 </head>
 <body>
-    <nav>
-        <button onclick="showTab('retirement-tab')">法定退休年龄计算</button>
-        <button onclick="showTab('pension-tab')">职工养老保险待遇计算</button>
-    </nav>
+    <div class="container">
+        <header>
+            <h1>养老计算器</h1>
+            <div class="theme-toggle-container">
+                <div class="theme-switch" id="theme-toggle">
+                    <span class="icon icon-light" onclick="setTheme('light')">☀️</span>
+                    <span class="icon icon-auto" onclick="setTheme('auto')">A</span>
+                    <span class="icon icon-dark" onclick="setTheme('dark')">🌙</span>
+                    <div class="slider"></div>
+                </div>
+            </div>
+        </header>
 
-    <div id="retirement-tab" class="tab-content">
-        <h1>法定退休年龄计算</h1>
-        <table>
-            <tr>
-                <td>出生年月</td>
-                <td><input type="month" id="birth-date" value="1970-01"></td>
-            </tr>
-            <tr>
-                <td>人员类型</td>
-                <td><select id="personnel-type"></select></td>
-            </tr>
-        </table>
-        <hr>
-        <div>
-            <p><strong>法定退休年龄：</strong><span id="retire-age">-</span></p>
-            <p><strong>法定退休时间：</strong><span id="retire-date">-</span></p>
-            <p><strong>缴费年限要求：</strong><span id="payout-year">-</span></p>
+        <nav id="tab-nav">
+            <button class="active" onclick="showTab('retirement-tab', this)">法定退休年龄计算</button>
+            <button onclick="showTab('pension-tab', this)">职工养老保险待遇计算</button>
+        </nav>
+
+        <div id="retirement-tab" class="tab-content">
+            <h3>退休年龄设置</h3>
+            <table>
+                <tr>
+                    <td>出生年月</td>
+                    <td><input type="month" id="birth-date" value="1970-01"></td>
+                </tr>
+                <tr>
+                    <td>人员类型</td>
+                    <td><select id="personnel-type"></select></td>
+                </tr>
+            </table>
+
+            <div class="results">
+                <div class="result-card">
+                    <h3>法定退休</h3>
+                    <p id="retire-age">-</p>
+                    <span id="retire-date">-</span>
+                    <hr><small>缴费要求: <span id="payout-year">-</span></small>
+                </div>
+                <div class="result-card">
+                    <h3>弹性最早</h3>
+                    <p id="early-age">-</p>
+                    <span id="early-date">-</span>
+                    <hr><small>缴费要求: <span id="early-payout-year">-</span></small>
+                </div>
+                <div class="result-card">
+                    <h3>弹性最晚</h3>
+                    <p id="late-age">-</p>
+                    <span id="late-date">-</span>
+                    <hr><small>缴费要求: <span id="late-payout-year">-</span></small>
+                </div>
+            </div>
         </div>
-        <div>
-            <p><strong>弹性提前退休：</strong><span id="early-age">-</span></p>
-            <p><strong>弹性最早时间：</strong><span id="early-date">-</span></p>
-            <p><strong>缴费年限要求：</strong><span id="early-payout-year">-</span></p>
-        </div>
-        <div>
-            <p><strong>弹性延迟退休：</strong><span id="late-age">-</span></p>
-            <p><strong>弹性最晚时间：</strong><span id="late-date">-</span></p>
-            <p><strong>缴费年限要求：</strong><span id="late-payout-year">-</span></p>
-        </div>
-    </div>
 
     <div id="pension-tab" class="tab-content" style="display:none;">
         <h1>职工养老保险待遇计算</h1>
@@ -125,12 +133,31 @@
             <p><strong>回本年数(估算值)：</strong><span id="calc-break-even-years">-</span></p>
         </div>
     </div>
+    </div>
 
     <script src="src/main.js" type="module"></script>
     <script>
-        function showTab(id) {
+        function showTab(id, btn) {
             document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
             document.getElementById(id).style.display = 'block';
+            btn.classList.add('active');
+        }
+
+        // 主题切换逻辑
+        let themeState = 'auto'; // 'light', 'auto', 'dark'
+        setTheme(themeState);
+
+        function setTheme(state) {
+            themeState = state;
+            const html = document.documentElement;
+            html.setAttribute('data-theme-setting', themeState);
+
+            if (themeState === 'auto') {
+                html.removeAttribute('data-theme');
+            } else {
+                html.setAttribute('data-theme', themeState);
+            }
         }
     </script>
 </body>
