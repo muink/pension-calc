@@ -58,7 +58,7 @@ function init() {
 		'pension-type', 'current-balance', 'payout-years', 'avg-gear',
 		'salary-avg', 'retire-target-age', 'birth-year', 'future-gear',
 		'future-months', 'salary-growth', 'book-interest-rate',
-		'investment-rate', 'book-interest-growth', 'investment-growth'
+		'book-interest-growth'
 	];
 	pensionInputs.forEach(id => {
 		document.getElementById(id).addEventListener('input', updatePension);
@@ -116,9 +116,7 @@ function updatePension() {
 
 	const salaryGrowth = Number(document.getElementById('salary-growth').value) / 100;
 	const bookInterestRate = Number(document.getElementById('book-interest-rate').value) / 100;
-	const investmentRate = Number(document.getElementById('investment-rate').value) / 100;
 	const bookInterestGrowth = Number(document.getElementById('book-interest-growth').value) / 100;
-	const investmentGrowth = Number(document.getElementById('investment-growth').value) / 100;
 
 	const currentYear = new Date().getFullYear();
 
@@ -179,13 +177,11 @@ function updatePension() {
 		salaryGrowthRate: salaryGrowth,
 		interestRate: bookInterestRate,
 		interestGrowthRate: bookInterestGrowth,
-		investmentReturneRate: investmentRate,
-		investmentReturneRateGrowthRate: investmentGrowth,
 		retireAge: targetRetireAge,
 		YOB: birthYear,
 		currentYear: currentYear,
 		futureContributionMonths: futureMonths,
-		contributionGear: futureGear,
+		futureContributionGear: futureGear,
 		contributionType: type
 	}, true);
 
@@ -202,6 +198,7 @@ function updatePension() {
 	});
 
 	document.getElementById('calc-retire-year').textContent = `${retireYear}年`;
+	document.getElementById('calc-total-cost').textContent = `${accountResult.cost.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 	document.getElementById('calc-account-total').textContent = `${accountResult.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 	document.getElementById('calc-total-pension').textContent = `${pensionResult.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 	document.getElementById('calc-basic-pension').textContent = `${pensionResult.basicPension.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;

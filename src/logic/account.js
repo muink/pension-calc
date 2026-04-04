@@ -29,21 +29,18 @@ function predictAccountTotal({
 	salaryGrowthRate,               // 社平工资增长率 (WR)
 	interestRate,                   // 初始记账利率 (V)
 	interestGrowthRate,             // 记账利率变动率 (VR)
-	investmentReturneRate,          // 个人投资回报率 (Q)
-	investmentReturneRateGrowthRate,// 个人投资回报率变动率 (QR)
 	retireAge,                      // 预期退休年龄 (Y)
 	YOB,                            // 出生年份 (B)
 	currentYear,                    // 当前计算起始年份
 	futureContributionMonths, // 未来缴费总期数 (C)
-	contributionGear,             // 缴费档位 (G)
-	contributionType = 'employee' // 参保类型
+	futureContributionGear,       // 未来缴费档位 (G)
+	contributionType = 'employee' // 参保类型 (D)
 }, toFixed = false) {
 	// 初始化
 	let cost = 0;
 	let balance = currentBalance;
 	let salaryAvg = currentSalaryAvg;
-	let vrate = interestRate;
-	let qrate = investmentReturneRate;
+	let rate = interestRate;
 	let remainingC = futureContributionMonths;
 
 	// 退休年
@@ -55,17 +52,16 @@ function predictAccountTotal({
 	const indRate = payoutStandard[contributionType].individualRate;
 
 	for (let year = currentYear; year < retireYear; year++) {
-		const mthsCost = remainingC ? salaryAvg * contributionGear * persRate : 0;
-		const monthlyP = remainingC ? salaryAvg * contributionGear * indRate : 0;
+		const mthsCost = remainingC ? salaryAvg * futureContributionGear * persRate : 0;
+		const monthlyP = remainingC ? salaryAvg * futureContributionGear * indRate : 0;
 		const monthlyM = remainingC > 12 ? 12 : remainingC;
 
-		cost =     calculateAnnualInterest(cost,    qrate, mthsCost, monthlyM);
-		balance =  calculateAnnualInterest(balance, vrate, monthlyP, monthlyM);
+		cost =     calculateAnnualInterest(cost,       0, mthsCost, monthlyM);
+		balance =  calculateAnnualInterest(balance, rate, monthlyP, monthlyM);
 
 		// 年度递增
 		salaryAvg *= (1 + salaryGrowthRate);
-		vrate *= (1 + interestGrowthRate);
-		qrate *= (1 + investmentReturneRateGrowthRate);
+		rate *= (1 + interestGrowthRate);
 		remainingC = Math.max(0, remainingC - 12);
 	}
 
