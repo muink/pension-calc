@@ -58,7 +58,7 @@ function init() {
 		'pension-type', 'current-balance', 'payout-years', 'avg-gear',
 		'salary-avg', 'retire-target-age', 'birth-year', 'future-gear',
 		'future-months', 'salary-growth', 'book-interest-rate',
-		'book-interest-growth'
+		'investment-rate', 'book-interest-growth'
 	];
 	pensionInputs.forEach(id => {
 		document.getElementById(id).addEventListener('input', updatePension);
@@ -116,6 +116,7 @@ function updatePension() {
 	let futureMonths = Number(futureMonthsInput.value);
 
 	const salaryGrowth = Number(document.getElementById('salary-growth').value) / 100;
+	const investmentRate = Number(document.getElementById('investment-rate').value) / 100;
 	const bookInterestRate = Number(document.getElementById('book-interest-rate').value) / 100;
 	const bookInterestGrowth = Number(document.getElementById('book-interest-growth').value) / 100;
 
@@ -157,7 +158,7 @@ function updatePension() {
 	const retireYear = birthYear + targetRetireAge;
 	let minMonths = 0;
 	if (policyInfo)
-		minMonths = Math.max(0, Math.ceil((policyInfo.earlyPayoutYear - payoutYears) * 12));
+		minMonths = Math.max(0, (policyInfo.earlyPayoutYear - payoutYears) * 12);
 	const maxMonths = Math.max(minMonths, (retireYear - currentYear) * 12);
 
 	// 如果预期退休年龄改变，自动重置未来缴费期数为最大值
@@ -185,6 +186,7 @@ function updatePension() {
 		salaryGrowthRate: salaryGrowth,
 		interestRate: bookInterestRate,
 		interestGrowthRate: bookInterestGrowth,
+		investmentRate: investmentRate,
 		retireAge: targetRetireAge,
 		YOB: birthYear,
 		currentYear: currentYear,
@@ -207,11 +209,15 @@ function updatePension() {
 		disbursementMths: m
 	});
 
+	const totalCost = accountResult.cost * (1 + investmentRate) ** (yearsToRetire + payoutYears +1);
+	const breakEvenMths = Math.ceil(totalCost / pensionResult.total);
+
 	document.getElementById('calc-retire-year').textContent = `${retireYear}年`;
-	document.getElementById('calc-total-cost').textContent = `${accountResult.cost.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
+	document.getElementById('calc-total-cost').textContent = `${totalCost.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 	document.getElementById('calc-account-total').textContent = `${accountResult.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 	document.getElementById('calc-total-pension').textContent = `${pensionResult.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 	document.getElementById('calc-basic-pension').textContent = `${pensionResult.basicPension.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
 	document.getElementById('calc-ind-pension').textContent = `${pensionResult.individualPension.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}元`;
+	document.getElementById('calc-break-even-years').textContent = `${Math.floor(breakEvenMths / 12)}年${breakEvenMths % 12}月`;
 }
 init();
